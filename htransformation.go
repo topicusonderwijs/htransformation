@@ -85,6 +85,15 @@ func (u *HeadersTransformation) ServeHTTP(responseWriter http.ResponseWriter, re
 		handler.Handle(responseWriter, request)
 	}
 
+	// Without response rules, keep the original writer: under Yaegi, a wrapper
+	// hides http.Flusher from Traefik, so streaming responses such as
+	// Server-Sent Events stay buffered until the response ends.
+	if len(u.respHandlers) == 0 {
+		u.next.ServeHTTP(responseWriter, request)
+
+		return
+	}
+
 	wrappedResponseWriter := newWrappedResponseWriter(responseWriter, func(rw http.ResponseWriter) {
 		for _, handler := range u.respHandlers {
 			handler.Handle(rw, request)
