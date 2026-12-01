@@ -4,10 +4,10 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/tomMoulard/htransformation/pkg/handler/rewrite"
-	"github.com/tomMoulard/htransformation/pkg/tests/assert"
-	"github.com/tomMoulard/htransformation/pkg/tests/require"
-	"github.com/tomMoulard/htransformation/pkg/types"
+	"github.com/topicusonderwijs/htransformation/pkg/handler/rewrite"
+	"github.com/topicusonderwijs/htransformation/pkg/tests/assert"
+	"github.com/topicusonderwijs/htransformation/pkg/tests/require"
+	"github.com/topicusonderwijs/htransformation/pkg/types"
 )
 
 func TestRewriteHandler(t *testing.T) {

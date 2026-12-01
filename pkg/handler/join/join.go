@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/tomMoulard/htransformation/pkg/types"
+	"github.com/topicusonderwijs/htransformation/pkg/types"
 )
 
 type Join struct {

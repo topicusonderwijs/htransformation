@@ -7,12 +7,12 @@ import (
 	"net"
 	"net/http"
 
-	"github.com/tomMoulard/htransformation/pkg/handler/deleter"
-	"github.com/tomMoulard/htransformation/pkg/handler/join"
-	"github.com/tomMoulard/htransformation/pkg/handler/rename"
-	"github.com/tomMoulard/htransformation/pkg/handler/rewrite"
-	"github.com/tomMoulard/htransformation/pkg/handler/set"
-	"github.com/tomMoulard/htransformation/pkg/types"
+	"github.com/topicusonderwijs/htransformation/pkg/handler/deleter"
+	"github.com/topicusonderwijs/htransformation/pkg/handler/join"
+	"github.com/topicusonderwijs/htransformation/pkg/handler/rename"
+	"github.com/topicusonderwijs/htransformation/pkg/handler/rewrite"
+	"github.com/topicusonderwijs/htransformation/pkg/handler/set"
+	"github.com/topicusonderwijs/htransformation/pkg/types"
 )
 
 // HeadersTransformation holds the necessary components of a Traefik plugin.
@@ -83,6 +83,15 @@ func New(_ context.Context, next http.Handler, config *Config, name string) (htt
 func (u *HeadersTransformation) ServeHTTP(responseWriter http.ResponseWriter, request *http.Request) {
 	for _, handler := range u.reqHandlers {
 		handler.Handle(responseWriter, request)
+	}
+
+	// Without response rules, keep the original writer: under Yaegi, a wrapper
+	// hides http.Flusher from Traefik, so streaming responses such as
+	// Server-Sent Events stay buffered until the response ends.
+	if len(u.respHandlers) == 0 {
+		u.next.ServeHTTP(responseWriter, request)
+
+		return
 	}
 
 	wrappedResponseWriter := newWrappedResponseWriter(responseWriter, func(rw http.ResponseWriter) {
