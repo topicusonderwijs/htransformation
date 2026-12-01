@@ -5,10 +5,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	plug "github.com/tomMoulard/htransformation"
-	"github.com/tomMoulard/htransformation/pkg/tests/assert"
-	"github.com/tomMoulard/htransformation/pkg/tests/require"
-	"github.com/tomMoulard/htransformation/pkg/types"
+	plug "github.com/topicusonderwijs/htransformation"
+	"github.com/topicusonderwijs/htransformation/pkg/tests/assert"
+	"github.com/topicusonderwijs/htransformation/pkg/tests/require"
+	"github.com/topicusonderwijs/htransformation/pkg/types"
 )
 
 func TestValidation(t *testing.T) {

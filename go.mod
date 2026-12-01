@@ -1,4 +1,4 @@
-module github.com/tomMoulard/htransformation
+module github.com/topicusonderwijs/htransformation
 
 go 1.24
 
