@@ -3,8 +3,8 @@ package deleter
 import (
 	"net/http"
 
-	"github.com/tomMoulard/htransformation/pkg/types"
-	"github.com/tomMoulard/htransformation/pkg/utils/header"
+	"github.com/topicusonderwijs/htransformation/pkg/types"
+	"github.com/topicusonderwijs/htransformation/pkg/utils/header"
 )
 
 type Deleter struct {

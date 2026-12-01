@@ -5,8 +5,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/tomMoulard/htransformation/pkg/tests/assert"
-	"github.com/tomMoulard/htransformation/pkg/utils/header"
+	"github.com/topicusonderwijs/htransformation/pkg/tests/assert"
+	"github.com/topicusonderwijs/htransformation/pkg/utils/header"
 )
 
 func TestDelete(t *testing.T) {

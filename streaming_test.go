@@ -10,16 +10,17 @@ import (
 	"testing"
 	"time"
 
-	plug "github.com/tomMoulard/htransformation"
-	"github.com/tomMoulard/htransformation/pkg/tests/assert"
-	"github.com/tomMoulard/htransformation/pkg/tests/require"
-	"github.com/tomMoulard/htransformation/pkg/types"
+	plug "github.com/topicusonderwijs/htransformation"
+	"github.com/topicusonderwijs/htransformation/pkg/tests/assert"
+	"github.com/topicusonderwijs/htransformation/pkg/tests/require"
+	"github.com/topicusonderwijs/htransformation/pkg/types"
 )
 
 func TestStreamingResponseWithRequestRulesOnly(t *testing.T) {
 	t.Parallel()
 
 	release := make(chan struct{})
+
 	t.Cleanup(func() { close(release) })
 
 	receivedRealIP := make(chan string, 1)
@@ -45,7 +46,10 @@ func TestStreamingResponseWithRequestRulesOnly(t *testing.T) {
 	cfg := plug.CreateConfig()
 	cfg.Rules = []types.Rule{
 		{Name: "init", Header: "X-Real-Ip", Type: types.Set, Value: ""},
-		{Name: "copy", Header: "X-Real-Ip", Type: types.Join, HeaderPrefix: "^", Sep: " ", Values: []string{"^Cf-Connecting-Ip"}},
+		{
+			Name: "copy", Header: "X-Real-Ip", Type: types.Join,
+			HeaderPrefix: "^", Sep: " ", Values: []string{"^Cf-Connecting-Ip"},
+		},
 	}
 
 	handler, err := plug.New(t.Context(), httputil.NewSingleHostReverseProxy(target), cfg, "streaming")
@@ -65,6 +69,7 @@ func TestStreamingResponseWithRequestRulesOnly(t *testing.T) {
 	if err != nil {
 		t.Fatalf("no response headers while the stream is open: %v", err)
 	}
+
 	defer func() { _ = resp.Body.Close() }()
 
 	line, err := bufio.NewReader(resp.Body).ReadString('\n')
