@@ -11,6 +11,12 @@ updates:
     schedule:
       interval: "weekly"
 
+  # Maintain dev tool dependencies (kept out of the plugin's go.mod for the Traefik Plugin Catalog)
+  - package-ecosystem: "gomod"
+    directory: "/tools"
+    schedule:
+      interval: "weekly"
+
   # Maintain dependencies for GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
