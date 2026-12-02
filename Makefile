@@ -7,14 +7,14 @@ default: spell lint build test
 ci: tidy generate default vulncheck
 
 lint:
-	go tool goreleaser check
-	go tool golangci-lint run
+	go tool -modfile=tools/go.mod goreleaser check
+	go tool -modfile=tools/go.mod golangci-lint run
 
 test:
 	go test -race -cover ./...
 
 yaegi_test:
-	go tool yaegi test .
+	go tool -modfile=tools/go.mod yaegi test .
 
 vendor:
 	go mod vendor
@@ -27,13 +27,14 @@ generate:
 
 tidy:
 	go mod tidy
+	cd tools && go mod tidy
 
 spell:
-	go tool misspell -error -locale=US -w **.md
+	go tool -modfile=tools/go.mod misspell -error -locale=US -w **.md
 
 vulncheck:
-	go tool govulncheck ./...
+	go tool -modfile=tools/go.mod govulncheck ./...
 
 build:
-	go tool goreleaser build --clean --single-target --snapshot
+	go tool -modfile=tools/go.mod goreleaser build --clean --single-target --snapshot
 
